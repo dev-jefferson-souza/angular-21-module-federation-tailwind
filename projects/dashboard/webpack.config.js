@@ -7,7 +7,7 @@ module.exports = withModuleFederationPlugin({
   name: 'dashboard',
 
   exposes: {
-    './Component': './projects\dashboard\src\app\app.ts',
+    './Component': './projects/dashboard/src/app/app.ts',
   },
 
   shared: {
