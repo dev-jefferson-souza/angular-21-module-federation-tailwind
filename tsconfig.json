@@ -10,6 +10,15 @@
     "isolatedModules": true,
     "experimentalDecorators": true,
     "importHelpers": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/components": [
+        "projects/shared-lib/src/lib/components/index.ts"
+      ],
+      "@shared/services": [
+        "projects/shared-lib/src/lib/services/index.ts"
+      ]
+    },
     "target": "ES2022",
     "module": "preserve"
   },
@@ -38,6 +47,12 @@
     },
     {
       "path": "./projects/form/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shared-lib/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shared-lib/tsconfig.spec.json"
     }
   ]
 }

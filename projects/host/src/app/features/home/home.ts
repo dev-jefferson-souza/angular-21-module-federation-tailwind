@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Button } from '@shared/components';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Button],
   template: `
     <section class="space-y-6">
       <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -31,6 +33,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
             a base arquitetural da versao sem Tailwind.
           </p>
         </article>
+      </div>
+
+      <div>
+        <lib-button label="Abrir dashboard" />
       </div>
     </section>
   `,

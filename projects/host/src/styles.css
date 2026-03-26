@@ -2,3 +2,6 @@
 
 @import 'tailwindcss' source(none);
 @source './**/*.{html,ts}';
+@source '../../dashboard/src/**/*.{html,ts}';
+@source '../../form/src/**/*.{html,ts}';
+@source '../../shared-lib/src/**/*.{html,ts}';

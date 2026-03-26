@@ -1,0 +1,8 @@
+<button
+  [attr.type]="type()"
+  [disabled]="disabled()"
+  [class]="buttonClass()"
+  (click)="onClick($event)"
+>
+  {{ label() }}
+</button>
