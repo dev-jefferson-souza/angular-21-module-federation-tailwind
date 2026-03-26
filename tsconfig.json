@@ -15,6 +15,9 @@
       "@shared/components": [
         "projects/shared-lib/src/lib/components/index.ts"
       ],
+      "@shared/theme": [
+        "projects/shared-lib/src/lib/theme/index.ts"
+      ],
       "@shared/services": [
         "projects/shared-lib/src/lib/services/index.ts"
       ]

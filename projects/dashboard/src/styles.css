@@ -1,5 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss' source(none);
+@import 'tailwindcss-primeui';
+
 @source './**/*.{html,ts}';
 @source '../../shared-lib/src/**/*.{html,ts}';

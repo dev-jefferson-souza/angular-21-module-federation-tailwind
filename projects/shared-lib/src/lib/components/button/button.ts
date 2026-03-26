@@ -1,31 +1,91 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, computed, input, output } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
+import { TooltipModule } from 'primeng/tooltip';
+
+type ButtonVariant = undefined | 'outlined' | 'text';
+type HtmlButtonType = 'button' | 'submit' | 'reset';
+type ButtonSeverity = 'primary' | 'secondary' | 'danger';
+type ButtonSize = 'small' | undefined | 'large';
 
 @Component({
   selector: 'lib-button',
-  standalone: true,
-  imports: [],
-  templateUrl: './button.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, ButtonModule, TooltipModule],
+  template: `
+    <p-button
+      (onClick)="clicked.emit($event)"
+      styleClass="w-full"
+      class="w-full"
+      [type]="htmlType()"
+      [disabled]="disabled()"
+      [label]="label()"
+      [icon]="icon()"
+      [raised]="raised()"
+      [link]="link()"
+      [rounded]="computedRounded()"
+      [text]="computedText()"
+      [variant]="computedVariant()"
+      [severity]="severity()"
+      [size]="size()"
+      [pTooltip]="disabled() ? undefined : tooltip()"
+      [tooltipPosition]="tooltipPosition()"
+    />
+  `,
+  styles: [
+    `
+      :host {
+        display: flex;
+        width: fit-content;
+      }
+    `,
+  ],
 })
 export class Button {
-  readonly label = input.required<string>();
-  readonly type = input<'button' | 'submit' | 'reset'>('button');
-  readonly disabled = input(false);
-  readonly variant = input<'primary' | 'secondary'>('primary');
-  readonly clicked = output<MouseEvent>();
+  label = input<string | undefined>();
+  tooltip = input<string | undefined>();
+  tooltipPosition = input<'right' | 'left' | 'top' | 'bottom'>('bottom');
+  variant = input<ButtonVariant>();
 
-  readonly buttonClass = computed(() => {
-    const base =
-      'inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
+  icon = input<string | undefined>();
+  size = input<ButtonSize>();
+  raised = input<boolean>(false);
+  rounded = input<boolean | undefined>(undefined);
+  text = input<boolean | undefined>(undefined);
+  link = input<boolean | undefined>(undefined);
+  severity = input<ButtonSeverity>();
 
-    if (this.variant() === 'secondary') {
-      return `${base} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-slate-300`;
+  htmlType = input<HtmlButtonType>('button');
+  disabled = input<boolean>(false);
+
+  clicked = output<Event>();
+
+  computedVariant = computed<ButtonVariant>(() => {
+    if (this.variant()) {
+      return this.variant();
     }
 
-    return `${base} bg-sky-700 text-white hover:bg-sky-800 focus:ring-sky-300`;
+    const labelExists = !!this.label();
+    const iconExists = !!this.icon();
+    const textButton = this.text() === true;
+
+    if (!labelExists && iconExists && textButton) {
+      return 'text';
+    }
+
+    return undefined;
   });
 
-  onClick(event: MouseEvent): void {
-    this.clicked.emit(event);
-  }
+  computedText = computed(() => {
+    if (typeof this.text() === 'boolean') {
+      return this.text();
+    }
+    return this.icon() && !this.label();
+  });
+
+  computedRounded = computed(() => {
+    if (typeof this.rounded() === 'boolean') {
+      return this.rounded();
+    }
+    return this.icon() && !this.label();
+  });
 }
