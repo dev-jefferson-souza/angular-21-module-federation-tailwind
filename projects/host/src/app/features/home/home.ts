@@ -11,8 +11,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
           Shell com Module Federation
         </h1>
         <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-          Esta shell hospeda a navegacao principal e carrega o microfrontend de dashboard sob
-          demanda. A ideia e manter uma experiencia clean e consistente entre host e remote.
+          Esta shell hospeda a navegacao principal e carrega os microfrontends de dashboard e form
+          sob demanda. A ideia e manter uma experiencia clean e consistente entre host e remotes.
         </p>
       </div>
 
@@ -20,8 +20,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 class="text-base font-semibold text-slate-900">Fluxo da POC</h2>
           <p class="mt-2 text-sm text-slate-600">
-            Use a navegacao no topo para abrir a rota do dashboard remoto e validar o carregamento
-            de remoteEntry em tempo de execucao.
+            Use a navegacao no topo para abrir as rotas de dashboard e form, validando o
+            carregamento dos remoteEntry em tempo de execucao.
           </p>
         </article>
         <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

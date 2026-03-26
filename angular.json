@@ -152,6 +152,79 @@
           "builder": "@angular/build:unit-test"
         }
       }
+    },
+    "form": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/form",
+      "sourceRoot": "projects/form/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "ngx-build-plus:browser",
+          "options": {
+            "tsConfig": "projects/form/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/form/public",
+                "output": "."
+              }
+            ],
+            "styles": ["projects/form/src/styles.css"],
+            "main": "projects/form/src/main.ts",
+            "outputPath": "dist/form",
+            "index": "projects\\form\\src\\index.html",
+            "extraWebpackConfig": "projects/form/webpack.config.js",
+            "commonChunk": false
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "extraWebpackConfig": "projects/form/webpack.prod.config.js"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "ngx-build-plus:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "form:build:production",
+              "extraWebpackConfig": "projects/form/webpack.prod.config.js"
+            },
+            "development": {
+              "buildTarget": "form:build:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4202,
+            "publicHost": "http://localhost:4202",
+            "extraWebpackConfig": "projects/form/webpack.config.js"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
     }
   }
 }

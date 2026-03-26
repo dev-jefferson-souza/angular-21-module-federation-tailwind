@@ -7,7 +7,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div
+        class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
+      >
         <a
           class="text-base font-semibold tracking-tight text-slate-900 transition-colors hover:text-sky-700"
           routerLink="/"
@@ -30,6 +32,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
             routerLinkActive="border-sky-200 bg-sky-100 text-sky-800"
           >
             Dashboard Remote
+          </a>
+          <a
+            class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700"
+            routerLink="/form"
+            routerLinkActive="border-sky-200 bg-sky-100 text-sky-800"
+          >
+            Form Remote
           </a>
         </nav>
       </div>

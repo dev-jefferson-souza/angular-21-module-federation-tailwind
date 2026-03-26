@@ -6,6 +6,7 @@ const {
 module.exports = withModuleFederationPlugin({
   remotes: {
     dashboard: 'http://localhost:4201/remoteEntry.js',
+    form: 'http://localhost:4202/remoteEntry.js',
   },
 
   shared: {

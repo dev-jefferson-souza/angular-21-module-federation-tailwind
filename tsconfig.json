@@ -32,6 +32,12 @@
     },
     {
       "path": "./projects/dashboard/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/form/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/form/tsconfig.spec.json"
     }
   ]
 }
