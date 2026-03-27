@@ -8,6 +8,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    providePrimeNG({ theme: { preset: AuraVioletPreset } }),
+    providePrimeNG({
+      theme: { preset: AuraVioletPreset, options: { darkModeSelector: ':root.dark' } },
+    }),
   ],
 };
