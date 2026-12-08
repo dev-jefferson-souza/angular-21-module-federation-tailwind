@@ -1,59 +1,53 @@
-# Angular21ModuleFederationTailwind
+# Angular 21 + Module Federation + Tailwind CSS POC
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Proof of concept exploring **Micro-Frontends (MFEs)** with **Angular 21**, **Webpack Module Federation** (`@angular-architects/module-federation`), **PrimeNG 21**, and **Tailwind CSS v4** as an alternative approach to decoupling large front-end applications into independently built and served modules.
 
-## Development server
+## Motivation
 
-To start a local development server, run:
+Built to evaluate how **Module Federation** compares to an Nx modular-monolith micro-app strategy for:
 
-```bash
-ng serve
+- Independent development and serving of domain applications (`dashboard`, `form`)
+- Runtime composition inside a shell application (`host`)
+- Sharing common UI/utility code (`shared-lib`) and singleton Angular dependencies across remotes
+
+## Workspace Structure
+
+```text
+projects/
+├── host/          # Shell application (http://localhost:4200)
+├── dashboard/     # Remote micro-frontend exposing ./Component (http://localhost:4201)
+├── form/          # Remote micro-frontend exposing ./Component (http://localhost:4202)
+└── shared-lib/    # Shared library across host and remotes
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech Stack
 
-## Code scaffolding
+- **Framework:** Angular 21.2, RxJS 7.8, TypeScript 5.9
+- **Micro-Frontends:** `@angular-architects/module-federation` 21.2, `ngx-build-plus`
+- **UI & Styling:** PrimeNG 21, `@primeuix/themes`, Tailwind CSS v4 (`tailwindcss-primeui`), Bootstrap Icons
+- **Testing & Quality:** Vitest 4, Prettier
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Getting Started
 
 ```bash
-ng generate --help
+# Install dependencies
+npm install
+
+# Run host and all remotes concurrently
+npm run run:all
 ```
 
-## Building
-
-To build the project run:
+Or run individual applications separately:
 
 ```bash
-ng build
+npx ng serve host        # http://localhost:4200
+npx ng serve dashboard   # http://localhost:4201
+npx ng serve form        # http://localhost:4202
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Build and test:
 
 ```bash
-ng test
+npm run build
+npm test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
